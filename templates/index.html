@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Quality Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="bg-animation">
+    <span></span><span></span><span></span>
+</div>
+
+<div class="glass-card">
+    <h1>Air Quality Prediction</h1>
+    <p class="subtitle">Machine Learning Based AQI Forecasting</p>
+
+    <form action="/predict" method="post">
+        <div class="grid">
+            <input type="number" step="any" name="pm25" placeholder="PM2.5" required>
+            <input type="number" step="any" name="pm10" placeholder="PM10" required>
+            <input type="number" step="any" name="no2" placeholder="NO₂" required>
+            <input type="number" step="any" name="so2" placeholder="SO₂" required>
+            <input type="number" step="any" name="co" placeholder="CO" required>
+            <input type="number" step="any" name="o3" placeholder="O₃" required>
+            <input type="number" step="any" name="nh3" placeholder="NH₃" required>
+        </div>
+
+        <button type="submit">Predict AQI</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+
+    <footer>
+        <span>Powered by Machine Learning & Flask</span>
+    </footer>
+</div>
+
+</body>
+</html>
